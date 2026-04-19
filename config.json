@@ -1,0 +1,21 @@
+{
+  "exchange": "XAUUSD",
+  "timeframe": "15m",
+  "spreadLimitPips": 10,
+  "maxBasketsPerDay": 3,
+  "dailyLossCapUsd": 200,
+  "riskPerTradeUsd": 50,
+  "executionMode": "simulation",
+  "telegram": {
+    "botToken": "8775383100:AAHncNoSAfIPjt4bzTpfrKHovxLHd39ipxw",
+    "chatId": "5687715681"
+  },
+  "broker": {
+    "provider": "simulation",
+    "smartApiKey": "",
+    "zerodhaApiKey": ""
+  },
+  "capitalUsd": 200,
+  "startTimeUtc": "00:00",
+  "endTimeUtc": "23:59"
+}
