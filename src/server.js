@@ -5,8 +5,9 @@ import { XauFibBasketStrategy } from './strategy/xauFibBasket.js';
 import { RiskManager } from './risk/riskManager.js';
 import { ExecutionEngine } from './execution/executionEngine.js';
 import { TelegramBot } from './telegram/telegramBot.js';
-import { configStorage, tradesStorage, setupsStorage, logsStorage } from './storage/index.js';
+import { configStorage, tradesStorage, setupsStorage, logsStorage, accountsStorage } from './storage/index.js';
 import { recordLog } from './utils/logger.js';
+import { ReportGenerator } from './reports/reportGenerator.js';
 
 const app = express();
 app.use(cors());
@@ -18,6 +19,7 @@ const risk = new RiskManager();
 const execution = new ExecutionEngine();
 const telegram = new TelegramBot();
 let botRunning = false;
+let reportScheduler = null;
 
 strategy.on('placeOrder', async ({ setup, order }) => {
   if (!risk.canOpenNewBasket()) {
@@ -83,6 +85,9 @@ app.post('/api/start', async (req, res) => {
   botRunning = true;
   marketData.start();
   await telegram.sendMessage('Trading bot started');
+  
+  startReportScheduler();
+  
   res.json({ status: 'started' });
 });
 
@@ -90,17 +95,96 @@ app.post('/api/stop', async (req, res) => {
   if (!botRunning) return res.json({ status: 'already stopped' });
   botRunning = false;
   marketData.stop();
+  
+  if (reportScheduler) {
+    clearInterval(reportScheduler);
+    reportScheduler = null;
+  }
+  
   await telegram.sendMessage('Trading bot stopped');
   res.json({ status: 'stopped' });
 });
 
+function startReportScheduler() {
+  if (reportScheduler) clearInterval(reportScheduler);
+  
+  const config = configStorage.read();
+  const reportHour = config.reportHour || 16;
+  
+  reportScheduler = setInterval(async () => {
+    const now = new Date();
+    if (now.getUTCHours() === reportHour && now.getUTCMinutes() === 0) {
+      try {
+        const accountId = config.tradingMode || 'paper';
+        const html = ReportGenerator.generateHTMLReport(accountId);
+        if (html) {
+          await telegram.sendHtmlReport(html, accountId);
+        }
+      } catch (err) {
+        recordLog('error', 'Failed sending scheduled report', { err: err.message });
+      }
+    }
+  }, 60000);
+}
+
 app.post('/api/report', async (req, res) => {
-  const trades = tradesStorage.read().trades || [];
-  const totalPnl = trades.reduce((sum, trade) => sum + (trade.basketPnl || 0), 0);
-  const winRate = trades.filter((trade) => (trade.basketPnl || 0) > 0).length / Math.max(trades.length, 1);
-  const report = `Daily report:\nTotal trades: ${trades.length}\nWin rate: ${(winRate * 100).toFixed(1)}%\nPnL: ${totalPnl.toFixed(2)}`;
-  await telegram.sendMessage(report);
-  res.json({ report });
+  const config = configStorage.read();
+  const accountId = config.tradingMode || 'paper';
+  const html = ReportGenerator.generateHTMLReport(accountId);
+  
+  if (html) {
+    await telegram.sendHtmlReport(html, accountId);
+    res.json({ success: true, accountId });
+  } else {
+    res.json({ success: false, error: 'Failed generating report' });
+  }
+});
+
+app.get('/api/accounts', (req, res) => {
+  const accountsData = accountsStorage.read();
+  res.json(accountsData);
+});
+
+app.get('/api/accounts/:accountId', (req, res) => {
+  const account = accountsStorage.getAccount(req.params.accountId);
+  if (account) {
+    res.json(account);
+  } else {
+    res.status(404).json({ error: 'Account not found' });
+  }
+});
+
+app.post('/api/accounts/paper/reset', async (req, res) => {
+  try {
+    const account = await accountsStorage.resetPaperAccount();
+    await telegram.sendMessage('📊 Paper trading account reset to $200');
+    recordLog('info', 'Paper account reset', { newBalance: account.balance });
+    res.json({ success: true, account });
+  } catch (err) {
+    recordLog('error', 'Failed resetting paper account', { err: err.message });
+    res.status(500).json({ error: 'Failed resetting account' });
+  }
+});
+
+app.get('/api/config/mode', (req, res) => {
+  const config = configStorage.read();
+  res.json({ tradingMode: config.tradingMode || 'paper' });
+});
+
+app.post('/api/config/mode', async (req, res) => {
+  const { mode } = req.body;
+  if (!['paper', 'live'].includes(mode)) {
+    return res.status(400).json({ error: 'Invalid mode. Use paper or live' });
+  }
+  
+  configStorage.merge({ tradingMode: mode });
+  execution.refreshConfig();
+  
+  const modeLabel = mode === 'paper' ? '📊 Paper Trading' : '💰 Live Trading';
+  await telegram.sendMessage(`Trading mode switched to ${modeLabel}`);
+  recordLog('info', 'Trading mode switched', { newMode: mode });
+  
+  res.json({ success: true, tradingMode: mode });
 });
 
 app.post('/api/telegram/test', async (req, res) => {

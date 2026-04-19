@@ -5,6 +5,9 @@ import { recordLog } from '../utils/logger.js';
 import { configStorage } from '../storage/index.js';
 
 const candleCache = [];
+const yahooSymbolMap = {
+  XAUUSD: 'GC=F'
+};
 
 export class MarketDataService extends EventEmitter {
   constructor() {
@@ -13,6 +16,8 @@ export class MarketDataService extends EventEmitter {
     this.pollInterval = 15000;
     this.symbol = 'XAUUSD';
     this.timeframe = '15m';
+    this.provider = 'binance';
+    this.yahooSymbol = null;
     this.connectionActive = false;
     this.retryCount = 0;
     this.maxRetries = 10;
@@ -24,11 +29,23 @@ export class MarketDataService extends EventEmitter {
     const config = configStorage.read();
     if (config.exchange) this.symbol = config.exchange;
     if (config.timeframe) this.timeframe = config.timeframe;
+    if (yahooSymbolMap[this.symbol]) {
+      this.provider = 'yahoo';
+      this.yahooSymbol = yahooSymbolMap[this.symbol];
+    } else {
+      this.provider = 'binance';
+      this.yahooSymbol = null;
+    }
   }
 
   start() {
-    this.connectWebSocket();
+    if (this.provider === 'binance') {
+      this.connectWebSocket();
+    } else {
+      recordLog('info', `Using polling provider for ${this.symbol}: ${this.provider}`);
+    }
     this.poller = setInterval(() => this.fetchLatestCandle(), this.pollInterval);
+    this.fetchLatestCandle();
   }
 
   stop() {
@@ -39,7 +56,6 @@ export class MarketDataService extends EventEmitter {
   }
 
   connectWebSocket() {
-    // Connection example: use Binance symbol fallback for XAUUSD
     const wsUrl = `wss://stream.binance.com:9443/ws/${this.symbol.toLowerCase()}@kline_${this.timeframe}`;
     this.ws = new WebSocket(wsUrl);
 
@@ -54,7 +70,7 @@ export class MarketDataService extends EventEmitter {
         const data = JSON.parse(raw);
         if (!data.k) return;
         const k = data.k;
-        if (!k.x) return; // closed candle only
+        if (!k.x) return;
         const candle = {
           time: k.t,
           open: Number(k.o),
@@ -93,6 +109,10 @@ export class MarketDataService extends EventEmitter {
   }
 
   async fetchLatestCandle() {
+    if (this.provider === 'yahoo') {
+      return this.fetchYahooCandle();
+    }
+
     const url = `https://api.binance.com/api/v3/klines?symbol=${this.symbol.toUpperCase()}&interval=${this.timeframe}&limit=3`;
     try {
       const response = await fetch(url, { timeout: 10000 });
@@ -109,18 +129,57 @@ export class MarketDataService extends EventEmitter {
       this.onCandle(candles[candles.length - 1]);
       return candles;
     } catch (err) {
-      recordLog('warn', 'Candle fetch failed; using latest cached if available', { err: err.message });
+      recordLog('warn', 'Candle fetch failed; using latest cached if available', { err: err.message, provider: 'binance' });
+    }
+  }
+
+  async fetchYahooCandle() {
+    const range = this.timeframe === '15m' ? '5d' : this.timeframe === '1h' ? '30d' : '1mo';
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(this.yahooSymbol)}?interval=${this.timeframe}&range=${range}`;
+    try {
+      const response = await fetch(url, { timeout: 10000 });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const raw = await response.json();
+      const result = raw.chart?.result?.[0];
+      const quote = result?.indicators?.quote?.[0];
+      const timestamps = result?.timestamp || [];
+      if (!quote || !timestamps.length) throw new Error('Yahoo data format invalid');
+      let idx = -1;
+      for (let i = timestamps.length - 1; i >= 0; i -= 1) {
+        if (
+          quote.open?.[i] != null &&
+          quote.high?.[i] != null &&
+          quote.low?.[i] != null &&
+          quote.close?.[i] != null
+        ) {
+          idx = i;
+          break;
+        }
+      }
+      if (idx < 0) throw new Error('Yahoo returned no complete candle');
+      const candle = {
+        time: timestamps[idx] * 1000,
+        open: Number(quote.open[idx]),
+        high: Number(quote.high[idx]),
+        low: Number(quote.low[idx]),
+        close: Number(quote.close[idx]),
+        volume: Number(quote.volume?.[idx] ?? 0)
+      };
+      this.onCandle(candle);
+      return [candle];
+    } catch (err) {
+      recordLog('warn', 'Yahoo candle fetch failed; using latest cached if available', { err: err.message, provider: 'yahoo' });
     }
   }
 
   onCandle(candle) {
     if (!candle || !candle.time) return;
-    if (this.lastCandleCloseTime === candle.time) return; // per-candle lock
+    if (this.lastCandleCloseTime === candle.time) return;
     this.lastCandleCloseTime = candle.time;
     candleCache.push(candle);
     if (candleCache.length > 1000) candleCache.shift();
     this.emit('candle', candle);
-    recordLog('info', 'Closed candle received', { time: candle.time, close: candle.close });
+    recordLog('info', 'Closed candle received', { time: candle.time, close: candle.close, provider: this.provider });
   }
 
   getRecentCandles(count = 10) {

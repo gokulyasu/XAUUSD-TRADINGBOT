@@ -1,21 +1,40 @@
 import { useEffect, useState } from 'react';
+import AccountToggle from './components/AccountToggle';
+import TradeReport from './components/TradeReport';
 
 function App() {
   const [status, setStatus] = useState({ running: false, config: {}, logs: [] });
   const [summary, setSummary] = useState({});
   const [refreshing, setRefreshing] = useState(false);
+  const [trades, setTrades] = useState([]);
+  const [currentMode, setCurrentMode] = useState('paper');
+  const [paperBalance, setPaperBalance] = useState(200);
 
   const fetchStatus = async () => {
     setRefreshing(true);
     try {
-      const res = await fetch('/api/status');
-      const data = await res.json();
-      setStatus(data);
+      const [statusRes, tradesRes, modeRes, accountRes] = await Promise.all([
+        fetch('/api/status'),
+        fetch('/api/trades'),
+        fetch('/api/config/mode'),
+        fetch('/api/accounts/paper')
+      ]);
+
+      const statusData = await statusRes.json();
+      const tradesData = await tradesRes.json();
+      const modeData = await modeRes.json();
+      const accountData = await accountRes.json();
+
+      setStatus(statusData);
+      setTrades(tradesData.trades || []);
+      setCurrentMode(modeData.tradingMode || 'paper');
+      setPaperBalance(accountData.balance || 200);
+
       setSummary({
-        active: data.running,
-        setups: data.setupCount,
-        trades: data.trades,
-        lastLog: data.logs[0]?.message || 'No logs yet'
+        active: statusData.running,
+        setups: statusData.setupCount,
+        trades: statusData.trades,
+        lastLog: statusData.logs[0]?.message || 'No logs yet'
       });
     } catch (err) {
       console.error(err);
@@ -35,6 +54,11 @@ function App() {
     fetchStatus();
   };
 
+  const handleModeChange = (newMode) => {
+    setCurrentMode(newMode);
+    fetchStatus();
+  };
+
   return (
     <div className="app-shell">
       <header>
@@ -43,6 +67,17 @@ function App() {
           {status.running ? 'Running' : 'Stopped'}
         </span>
       </header>
+
+      <AccountToggle 
+        onModeChange={handleModeChange} 
+        currentMode={currentMode}
+        paperBalance={paperBalance}
+      />
+
+      <TradeReport 
+        trades={trades}
+        mode={currentMode}
+      />
 
       <section className="summary-grid">
         <div>
@@ -66,7 +101,7 @@ function App() {
       <section className="controls">
         <button onClick={() => sendCommand('start')} disabled={status.running}>Start Bot</button>
         <button onClick={() => sendCommand('stop')} disabled={!status.running}>Stop Bot</button>
-        <button onClick={() => sendCommand('report')}>Send Report</button>
+        <button onClick={() => sendCommand('report')}>📤 Send Report</button>
         <button onClick={fetchStatus}>{refreshing ? 'Refreshing...' : 'Refresh'}</button>
       </section>
 

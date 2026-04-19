@@ -6,6 +6,9 @@
   "dailyLossCapUsd": 200,
   "riskPerTradeUsd": 50,
   "executionMode": "simulation",
+  "tradingMode": "paper",
+  "reportSchedule": "daily",
+  "reportHour": 16,
   "telegram": {
     "botToken": "8775383100:AAHncNoSAfIPjt4bzTpfrKHovxLHd39ipxw",
     "chatId": "5687715681"

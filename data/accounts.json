@@ -1,0 +1,27 @@
+{
+  "accounts": {
+    "paper": {
+      "id": "paper",
+      "type": "paper",
+      "name": "Paper Trading (Demo)",
+      "balance": 200,
+      "initialCapital": 200,
+      "totalPnl": 0,
+      "trades": 0,
+      "winRate": 0,
+      "createdAt": "2026-04-19T08:09:34.832Z",
+      "lastResetAt": "2026-04-19T08:10:18.307Z"
+    },
+    "live": {
+      "id": "live",
+      "type": "live",
+      "name": "Live Trading",
+      "balance": 0,
+      "initialCapital": 0,
+      "totalPnl": 0,
+      "trades": 0,
+      "winRate": 0,
+      "createdAt": "2026-04-19T08:09:34.832Z"
+    }
+  }
+}

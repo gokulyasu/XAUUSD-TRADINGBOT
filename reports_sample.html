@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 0;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .header {
+            background: linear-gradient(135deg, #3498db 0%, #1a1a1a 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .section {
+            padding: 20px;
+            border-bottom: 1px solid #444;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 8px;
+            background-color: #333;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .stat-label {
+            color: #aaa;
+        }
+        .stat-value {
+            font-weight: bold;
+            color: #fff;
+        }
+        .stat-value.positive {
+            color: #27ae60;
+        }
+        .stat-value.negative {
+            color: #e74c3c;
+        }
+        .stat-value.neutral {
+            color: #f39c12;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .pnl-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .balance-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        .footer {
+            background-color: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #444, transparent);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 PAPER TRADING REPORT</h1>
+            <p>04/19/2026, 08:10:37 AM UTC</p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📈 Account Summary</div>
+            <div class="stat-row">
+                <span class="stat-label">Current Balance:</span>
+                <span class="stat-value balance-value">$200</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Initial Capital:</span>
+                <span class="stat-value">$200</span>
+            </div>
+            <div class="divider"></div>
+            <div class="summary-box">
+                <div class="stat-label">Total P&L</div>
+                <div class="pnl-value positive">
+                    ✅ $0
+                </div>
+                <div style="font-size: 12px; color: #aaa;">
+                    0.00% Return
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Trade Statistics</div>
+            <div class="stat-row">
+                <span class="stat-label">Total Trades:</span>
+                <span class="stat-value">0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Winning Trades:</span>
+                <span class="stat-value positive">0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Losing Trades:</span>
+                <span class="stat-value negative">0</span>
+            </div>
+            <div class="divider"></div>
+            <div class="stat-row">
+                <span class="stat-label">Win Rate:</span>
+                <span class="stat-value neutral">0%</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Average Win:</span>
+                <span class="stat-value positive">$0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Average Loss:</span>
+                <span class="stat-value negative">-$0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Risk/Reward Ratio:</span>
+                <span class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🤖 Automated Trading System | XAUUSD Fibonacci Basket Strategy</p>
+            <p>Report generated automatically</p>
+        </div>
+    </div>
+</body>
+</html>

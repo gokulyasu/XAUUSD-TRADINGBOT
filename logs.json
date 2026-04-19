@@ -1,323 +1,81 @@
 {
   "logs": [
     {
-      "timestamp": "2026-04-19T07:21:32.483Z",
+      "timestamp": "2026-04-19T08:10:26.632Z",
+      "level": "info",
+      "message": "Trading mode switched",
+      "meta": {
+        "newMode": "paper"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T08:10:30.372Z",
+      "level": "info",
+      "message": "Using polling provider for XAUUSD: yahoo",
+      "meta": {}
+    },
+    {
+      "timestamp": "2026-04-19T08:10:30.526Z",
+      "level": "info",
+      "message": "Closed candle received",
+      "meta": {
+        "time": 1776459598000,
+        "close": 4879.60009765625,
+        "provider": "yahoo"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T08:10:30.719Z",
+      "level": "info",
+      "message": "Telegram message sent",
+      "meta": {
+        "messageId": 33
+      }
+    },
+    {
+      "timestamp": "2026-04-19T08:12:40.428Z",
+      "level": "info",
+      "message": "Telegram HTML report sent",
+      "meta": {
+        "messageId": 34
+      }
+    },
+    {
+      "timestamp": "2026-04-19T08:15:15.703Z",
       "level": "info",
       "message": "Server started on port 4010",
       "meta": {}
     },
     {
-      "timestamp": "2026-04-19T07:22:19.098Z",
+      "timestamp": "2026-04-19T08:15:33.041Z",
       "level": "info",
-      "message": "Telegram message sent",
+      "message": "Telegram HTML report sent",
+      "meta": {
+        "messageId": 35
+      }
+    },
+    {
+      "timestamp": "2026-04-19T08:15:37.449Z",
+      "level": "info",
+      "message": "Using polling provider for XAUUSD: yahoo",
       "meta": {}
     },
     {
-      "timestamp": "2026-04-19T07:22:19.137Z",
+      "timestamp": "2026-04-19T08:15:37.662Z",
       "level": "info",
-      "message": "MarketData WS connected to wss://stream.binance.com:9443/ws/xauusd@kline_15m",
-      "meta": {}
-    },
-    {
-      "timestamp": "2026-04-19T07:22:33.908Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
+      "message": "Closed candle received",
       "meta": {
-        "err": "HTTP 400"
+        "time": 1776459598000,
+        "close": 4879.60009765625,
+        "provider": "yahoo"
       }
     },
     {
-      "timestamp": "2026-04-19T07:22:48.466Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:23:03.457Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:23:12.931Z",
-      "level": "info",
-      "message": "Server started on port 4010",
-      "meta": {}
-    },
-    {
-      "timestamp": "2026-04-19T07:25:22.441Z",
-      "level": "info",
-      "message": "MarketData WS connected to wss://stream.binance.com:9443/ws/xauusd@kline_15m",
-      "meta": {}
-    },
-    {
-      "timestamp": "2026-04-19T07:25:23.350Z",
-      "level": "info",
-      "message": "Telegram message sent",
-      "meta": {}
-    },
-    {
-      "timestamp": "2026-04-19T07:25:37.109Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:25:52.117Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:26:07.429Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:26:22.130Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:26:37.183Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:26:52.152Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:27:07.133Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:27:22.221Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:27:38.381Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:27:52.553Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:28:00.563Z",
-      "level": "info",
-      "message": "Server started on port 4010",
-      "meta": {}
-    },
-    {
-      "timestamp": "2026-04-19T07:28:30.794Z",
-      "level": "info",
-      "message": "MarketData WS connected to wss://stream.binance.com:9443/ws/xauusd@kline_15m",
-      "meta": {}
-    },
-    {
-      "timestamp": "2026-04-19T07:28:31.443Z",
+      "timestamp": "2026-04-19T08:15:37.850Z",
       "level": "info",
       "message": "Telegram message sent",
       "meta": {
-        "messageId": 19
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:28:44.471Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:28:47.440Z",
-      "level": "info",
-      "message": "Telegram message sent",
-      "meta": {
-        "messageId": 20
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:28:59.478Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:29:14.489Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:29:29.497Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:29:44.515Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:29:59.511Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:30:15.151Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:30:29.518Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:30:44.509Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:30:59.870Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:31:14.539Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:31:29.754Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:31:44.586Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:31:59.588Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:32:14.589Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:32:29.600Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:32:44.610Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:32:59.604Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
-      }
-    },
-    {
-      "timestamp": "2026-04-19T07:33:14.601Z",
-      "level": "warn",
-      "message": "Candle fetch failed; using latest cached if available",
-      "meta": {
-        "err": "HTTP 400"
+        "messageId": 36
       }
     }
   ]

@@ -2,6 +2,7 @@
   "name": "termux-xauusd-trading-bot",
   "version": "1.0.0",
   "description": "Local Termux-ready automated trading system for XAUUSD Fibonacci basket strategy.",
+  "type": "module",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

@@ -1,6 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { readJson, writeJson, safeMergeJson } from './jsonStorage.js';
+import { accountsStorage } from './accountsStorage.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,3 +33,5 @@ export const logsStorage = {
   read: () => readJson(storagePath('logs.json'), { logs: [] }),
   write: (data) => writeJson(storagePath('logs.json'), data)
 };
+
+export { accountsStorage };
